@@ -1,0 +1,14 @@
+{
+  "id": "order-07",
+  "name": "Unsupported / Hazardous Material (Magnesium)",
+  "description": "Quote request for 4 ultra-lightweight housings in Magnesium AZ31B. Dimensions 90mm x 90mm x 40mm, tolerance ±0.1mm, as-machined, 10 business days.",
+  "expected_overall_status": "blocker",
+  "expected_checks": {
+    "missing_fields": "ok",
+    "material_validity": "blocker",
+    "tolerance_capability": "ok",
+    "dfm_rules": "ok",
+    "finish_lead_time": "ok",
+    "deadline_feasibility": "ok"
+  }
+}

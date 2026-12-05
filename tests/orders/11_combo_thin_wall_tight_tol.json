@@ -1,0 +1,14 @@
+{
+  "id": "order-11",
+  "name": "Thin-Wall, Tight-Tolerance, Missing Material Combo",
+  "description": "Please manufacture 10 pieces of a precision enclosure body, dimensions 120mm x 80mm x 40mm. The design features pocket wall thickness of 0.6mm and specifies a very tight linear tolerance of ±0.005mm across the pocket walls. Finish: Bead blasting. Needed within 15 business days. (Note: material type is not specified).",
+  "expected_overall_status": "blocker",
+  "expected_checks": {
+    "missing_fields": "ok",
+    "material_validity": "missing",
+    "tolerance_capability": "blocker",
+    "dfm_rules": "blocker",
+    "finish_lead_time": "ok",
+    "deadline_feasibility": "ok"
+  }
+}

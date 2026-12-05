@@ -1,0 +1,14 @@
+{
+  "id": "order-02",
+  "name": "Missing Material Specification",
+  "description": "We need 25 custom motor brackets, dimensions 60mm x 45mm x 12mm. Standard commercial tolerance ±0.125mm, as-machined finish. Need them in 10 business days for our test bench.",
+  "expected_overall_status": "missing",
+  "expected_checks": {
+    "missing_fields": "ok",
+    "material_validity": "missing",
+    "tolerance_capability": "ok",
+    "dfm_rules": "ok",
+    "finish_lead_time": "ok",
+    "deadline_feasibility": "ok"
+  }
+}

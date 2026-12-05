@@ -1,0 +1,14 @@
+{
+  "id": "order-10",
+  "name": "Vague Description Missing Multiple Required Fields",
+  "description": "Hi, we need some custom metal parts made for our prototype robotics project. We need them ASAP.",
+  "expected_overall_status": "missing",
+  "expected_checks": {
+    "missing_fields": "missing",
+    "material_validity": "missing",
+    "tolerance_capability": "warning",
+    "dfm_rules": "ok",
+    "finish_lead_time": "warning",
+    "deadline_feasibility": "warning"
+  }
+}

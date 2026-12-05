@@ -1,0 +1,14 @@
+{
+  "id": "order-01",
+  "name": "Standard Clear Order (Al 6061 Flange)",
+  "description": "Please machine 10 units of an electronics mounting flange. Material: Aluminium 6061-T6. Overall dimensions are 120mm x 80mm x 15mm with general tolerance ±0.125mm. Finish: Bead blasting. Wall thickness is 3.5mm throughout with minimum internal corner radius of 3.2mm. Holes are 6mm diameter drilled through 15mm depth. We need delivery in 14 business days.",
+  "expected_overall_status": "ok",
+  "expected_checks": {
+    "missing_fields": "ok",
+    "material_validity": "ok",
+    "tolerance_capability": "ok",
+    "dfm_rules": "ok",
+    "finish_lead_time": "ok",
+    "deadline_feasibility": "ok"
+  }
+}

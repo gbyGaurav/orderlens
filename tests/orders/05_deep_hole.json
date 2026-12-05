@@ -1,0 +1,14 @@
+{
+  "id": "order-05",
+  "name": "Excessive Hole Depth-to-Diameter Ratio",
+  "description": "Need 12 manifold blocks in Brass C36000, 80mm x 40mm x 40mm. Features 4 deep lubrication holes of 2.5mm diameter drilled to 35mm depth (ratio 14:1). Tolerance ±0.1mm, as-machined finish, required in 8 business days.",
+  "expected_overall_status": "warning",
+  "expected_checks": {
+    "missing_fields": "ok",
+    "material_validity": "ok",
+    "tolerance_capability": "ok",
+    "dfm_rules": "warning",
+    "finish_lead_time": "ok",
+    "deadline_feasibility": "ok"
+  }
+}

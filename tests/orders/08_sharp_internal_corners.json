@@ -1,0 +1,14 @@
+{
+  "id": "order-08",
+  "name": "Sharp Internal Pocket Corners",
+  "description": "5 fixture plates in Mild Steel 1018, 150mm x 100mm x 25mm. There is an internal milled pocket 30mm deep with sharp 90-degree square internal corners (zero radius). Standard tolerance ±0.125mm, zinc plating, delivery in 12 business days.",
+  "expected_overall_status": "warning",
+  "expected_checks": {
+    "missing_fields": "ok",
+    "material_validity": "ok",
+    "tolerance_capability": "ok",
+    "dfm_rules": "warning",
+    "finish_lead_time": "ok",
+    "deadline_feasibility": "ok"
+  }
+}

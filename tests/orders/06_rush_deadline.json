@@ -1,0 +1,14 @@
+{
+  "id": "order-06",
+  "name": "Impossible Rush Deadline with Secondary Finish",
+  "description": "Urgent order: 15 sensor brackets in Aluminium 7075-T6, dimensions 70mm x 50mm x 25mm, tolerance ±0.05mm. Required finish: Black Type II Anodized. Must have delivery on site in 2 business days for an urgent field repair.",
+  "expected_overall_status": "blocker",
+  "expected_checks": {
+    "missing_fields": "ok",
+    "material_validity": "ok",
+    "tolerance_capability": "ok",
+    "dfm_rules": "ok",
+    "finish_lead_time": "warning",
+    "deadline_feasibility": "blocker"
+  }
+}

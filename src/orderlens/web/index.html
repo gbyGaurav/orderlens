@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OrderLens - Custom Metal Part Order Checker</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- Sample Data Banner -->
+  <div class="sample-banner" role="alert">
+    <span class="banner-badge">SAMPLE DATA</span>
+    <span>Notice: All materials, machine limits, and delivery times are simulated SAMPLE data — not real factory data.</span>
+  </div>
+
+  <header class="app-header">
+    <div class="header-container">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"></circle>
+            <path d="M9 12l2 2 4-4"></path>
+          </svg>
+        </div>
+        <div>
+          <h1 class="brand-title">OrderLens</h1>
+          <p class="brand-subtitle">Custom Metal Part Order Checker</p>
+        </div>
+      </div>
+
+      <div class="header-right">
+        <button type="button" id="header-start-link" class="header-link-btn">Start Here</button>
+        <div class="system-status" id="system-status">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span id="status-text">Demo mode - sample data</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Navigation Tabs -->
+    <nav class="tab-nav" aria-label="Main Navigation">
+      <div class="nav-container">
+        <button type="button" class="tab-btn active" data-tab="tab-start" id="nav-start">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+          Start Here
+        </button>
+        <button type="button" class="tab-btn" data-tab="tab-check" id="nav-check">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 11l3 3L22 4"></path><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg>
+          Check My Order
+        </button>
+        <button type="button" class="tab-btn" data-tab="tab-brief" id="nav-brief">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
+          Job Review Brief
+        </button>
+        <button type="button" class="tab-btn" data-tab="tab-ask" id="nav-ask">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+          Ask a Question
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="main-container">
+    <!-- TAB 1: Start Here -->
+    <section id="tab-start" class="tab-pane active" aria-labelledby="nav-start">
+      <div class="start-top-bar">
+        <div class="lang-toggle" role="group" aria-label="Language switch">
+          <button type="button" class="lang-btn active" data-lang="en" id="btn-lang-en">English</button>
+          <button type="button" class="lang-btn" data-lang="hi" id="btn-lang-hi">हिंदी</button>
+        </div>
+        <button type="button" id="btn-skip-intro" class="skip-link">Skip intro</button>
+      </div>
+
+      <!-- Hero -->
+      <div class="start-hero">
+        <h2 class="hero-title" data-i18n="hero_title">Get your metal part order right the first time.</h2>
+        <p class="hero-sub" data-i18n="hero_sub">OrderLens checks your order before it reaches the factory, and tells you what to fix in plain words.</p>
+        <div class="hero-actions">
+          <button type="button" id="btn-start-checking" class="primary-btn btn-lg" data-i18n="cta_start">Start checking my order</button>
+        </div>
+      </div>
+
+      <!-- Section: The problem -->
+      <div class="start-card">
+        <h3 class="start-section-title" data-i18n="problem_title">The problem</h3>
+        <div class="start-points">
+          <p data-i18n="problem_1">Ordering a custom metal part has many small details.</p>
+          <p data-i18n="problem_2">If one detail is missing, or cannot be made, the factory has to write back.</p>
+          <p data-i18n="problem_3">Then you wait. Sometimes for days.</p>
+        </div>
+
+        <div class="flow-diagram" aria-label="Order delay flow">
+          <div class="flow-step">
+            <span class="flow-icon" aria-hidden="true">👤</span>
+            <span class="flow-label" data-i18n="flow_1">Customer</span>
+          </div>
+          <span class="flow-arrow" aria-hidden="true">→</span>
+          <div class="flow-step">
+            <span class="flow-icon" aria-hidden="true">📄</span>
+            <span class="flow-label" data-i18n="flow_2">order</span>
+          </div>
+          <span class="flow-arrow" aria-hidden="true">→</span>
+          <div class="flow-step flow-step-warn">
+            <span class="flow-icon" aria-hidden="true">⚠️</span>
+            <span class="flow-label" data-i18n="flow_3">"Something is missing"</span>
+          </div>
+          <span class="flow-arrow" aria-hidden="true">→</span>
+          <div class="flow-step">
+            <span class="flow-icon" aria-hidden="true">💬</span>
+            <span class="flow-label" data-i18n="flow_4">back and forth</span>
+          </div>
+          <span class="flow-arrow" aria-hidden="true">→</span>
+          <div class="flow-step flow-step-bad">
+            <span class="flow-icon" aria-hidden="true">⏳</span>
+            <span class="flow-label" data-i18n="flow_5">days lost</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section: What OrderLens does -->
+      <div class="start-card">
+        <h3 class="start-section-title" data-i18n="does_title">What OrderLens does</h3>
+        <ul class="plain-list">
+          <li data-i18n="does_1">You describe your part.</li>
+          <li data-i18n="does_2">OrderLens checks it against the factory's own rules.</li>
+          <li data-i18n="does_3">It shows what is missing or risky, and how to fix it.</li>
+          <li data-i18n="does_4">The engineer gets a one-page summary to review.</li>
+        </ul>
+      </div>
+
+      <!-- Section: How to use it -->
+      <div class="start-card">
+        <h3 class="start-section-title" data-i18n="how_title">How to use it</h3>
+        <div class="steps-grid">
+          <div class="step-box">
+            <div class="step-num">1</div>
+            <div class="step-pic" aria-hidden="true">
+              <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#1d4ed8" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>
+            </div>
+            <p data-i18n="how_1">Describe your part. Write what you need, or pick a sample.</p>
+          </div>
+          <div class="step-box">
+            <div class="step-num">2</div>
+            <div class="step-pic" aria-hidden="true">
+              <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#b91c1c" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+            </div>
+            <p data-i18n="how_2">See what is wrong. Red means must fix. Yellow means fix if you can. Green means good.</p>
+          </div>
+          <div class="step-box">
+            <div class="step-num">3</div>
+            <div class="step-pic" aria-hidden="true">
+              <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#047857" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+            </div>
+            <p data-i18n="how_3">Fix and send. The engineer gets a clear one-page summary.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section: See it in action -->
+      <div class="start-card">
+        <h3 class="start-section-title" data-i18n="action_title">See it in action</h3>
+        <div class="before-after-grid">
+          <div class="ba-box ba-before">
+            <div class="ba-label" data-i18n="before_label">Before</div>
+            <p class="ba-text" data-i18n="before_text">"Make 10 enclosures. Very precise. Bead blasted. Need in 15 days."</p>
+          </div>
+          <div class="ba-box ba-after">
+            <div class="ba-label" data-i18n="after_label">After (OrderLens finds)</div>
+            <p class="ba-text" data-i18n="after_text">"1. Material is missing. 2. The wall is too thin to hold that precision. 3. The precision asked is too tight for this wall."</p>
+          </div>
+        </div>
+        <div class="ba-actions">
+          <button type="button" id="btn-try-example" class="primary-btn" data-i18n="btn_try_example">Try this example</button>
+        </div>
+      </div>
+
+      <!-- Section: Who this helps -->
+      <div class="start-card">
+        <h3 class="start-section-title" data-i18n="helps_title">Who this helps</h3>
+        <ul class="plain-list">
+          <li data-i18n="helps_1">Customers: fewer mistakes and faster answers.</li>
+          <li data-i18n="helps_2">Engineers: less back-and-forth and clearer orders.</li>
+          <li data-i18n="helps_3">The factory: faster orders without more people.</li>
+        </ul>
+      </div>
+
+      <!-- Section: Words explained -->
+      <div class="start-card">
+        <h3 class="start-section-title" data-i18n="words_title">Words explained</h3>
+        <div class="accordion">
+          <details class="acc-item">
+            <summary data-i18n="word_tol_term">Tolerance</summary>
+            <p data-i18n="word_tol_def">How exact a part must be. A small number means very exact and costs more.</p>
+          </details>
+          <details class="acc-item">
+            <summary data-i18n="word_fin_term">Finish</summary>
+            <p data-i18n="word_fin_def">The surface look or coating after cutting, such as bead blasting.</p>
+          </details>
+          <details class="acc-item">
+            <summary data-i18n="word_wall_term">Wall thickness</summary>
+            <p data-i18n="word_wall_def">How thick a thin wall of the part is.</p>
+          </details>
+          <details class="acc-item">
+            <summary data-i18n="word_red_term">Must fix (red)</summary>
+            <p data-i18n="word_red_def">The factory cannot make it this way.</p>
+          </details>
+          <details class="acc-item">
+            <summary data-i18n="word_yellow_term">Fix if you can (yellow)</summary>
+            <p data-i18n="word_yellow_def">It can be made, but there is a risk.</p>
+          </details>
+        </div>
+      </div>
+
+      <!-- Honesty Box -->
+      <div class="honesty-box" role="note">
+        <p data-i18n="honesty_text">This is a demo with SAMPLE data. It is not a real factory's rules. Every answer comes from documents you can open. If the documents do not say, OrderLens tells you.</p>
+      </div>
+
+      <!-- Bottom Big Button -->
+      <div class="start-bottom-cta">
+        <button type="button" id="btn-start-checking-bottom" class="primary-btn btn-lg" data-i18n="cta_start">Start checking my order</button>
+      </div>
+    </section>
+
+    <!-- TAB 2: Check My Order -->
+    <section id="tab-check" class="tab-pane" aria-labelledby="nav-check">
+      <div class="pane-grid">
+        <div class="input-card">
+          <h2>Describe Your Part</h2>
+          <p class="section-desc">Write what you need in plain words, or pick a sample below.</p>
+
+          <div class="quick-examples">
+            <span class="quick-label">Samples:</span>
+            <button type="button" class="chip-btn" data-example="perfect">Standard 6061 Flange (Clean)</button>
+            <button type="button" class="chip-btn" data-example="combo">Thin-Wall + Tight-Tol (Missing Mat)</button>
+            <button type="button" class="chip-btn" data-example="rush">Rush Anodize (2 Days)</button>
+            <button type="button" class="chip-btn" data-example="magnesium">Magnesium (Unsafe)</button>
+          </div>
+
+          <form id="check-form">
+            <div class="form-group">
+              <label for="order-description">Your Order Notes</label>
+              <textarea id="order-description" name="description" rows="7" spellcheck="false" placeholder="e.g. Make 10 mounting plates from Aluminium 6061. Size 120mm x 80mm x 15mm, tolerance ±0.125mm, bead blasted finish. Need in 14 business days." required></textarea>
+            </div>
+
+            <!-- Plain-English Tooltips for unavoidable terms -->
+            <div class="term-help-row">
+              <span class="term-help-label">Helpful words:</span>
+              <span class="term-chip">
+                Tolerance
+                <button type="button" class="tooltip-btn" data-tooltip="How exact a part must be. A small number means very exact and costs more." aria-label="What is tolerance?">?</button>
+              </span>
+              <span class="term-chip">
+                Finish
+                <button type="button" class="tooltip-btn" data-tooltip="The surface look or coating after cutting, such as bead blasting." aria-label="What is finish?">?</button>
+              </span>
+              <span class="term-chip">
+                Wall thickness
+                <button type="button" class="tooltip-btn" data-tooltip="How thick a thin wall of the part is." aria-label="What is wall thickness?">?</button>
+              </span>
+            </div>
+            <div id="tooltip-box" class="tooltip-popover" hidden role="status"></div>
+
+            <button type="submit" id="btn-check-order" class="primary-btn">
+              <span class="btn-text">Check My Order</span>
+            </button>
+          </form>
+        </div>
+
+        <!-- Order Results Display -->
+        <div id="check-results-container" class="results-container" style="display: none;">
+          <div id="status-card" class="status-card">
+            <!-- Traffic light + 1-sentence headline -->
+            <div class="traffic-header">
+              <div class="traffic-light" id="traffic-light" aria-label="Order status light">
+                <span class="light-dot" id="light-dot"></span>
+                <span class="light-text" id="traffic-label">Clear</span>
+              </div>
+              <div class="traffic-copy">
+                <h3 id="customer-headline">No problems found in the details you wrote.</h3>
+                <p id="customer-prompt" class="action-prompt">An engineer will still review your order before production.</p>
+              </div>
+            </div>
+
+            <!-- Action buttons: Fix it for me & Copy message -->
+            <div class="customer-tools-row" id="customer-tools-row">
+              <button type="button" id="btn-fix-for-me" class="accent-btn" style="display: none;">Fix it for me</button>
+              <button type="button" id="btn-copy-message" class="secondary-btn">Copy message</button>
+              <span id="copy-feedback" class="copy-feedback" role="status" aria-live="polite"></span>
+            </div>
+
+            <!-- Suggested changes confirmation box (shown when user clicks Fix it for me) -->
+            <div id="suggest-fixes-panel" class="suggest-box" style="display: none;">
+              <div class="suggest-header">
+                <h4>Suggested changes. Please confirm.</h4>
+                <div class="suggest-bulk-actions">
+                  <button type="button" id="btn-accept-all" class="accent-btn btn-sm">Accept all</button>
+                  <button type="button" id="btn-ignore-fixes" class="secondary-btn btn-sm">Ignore</button>
+                </div>
+              </div>
+              <div id="suggest-questions-list" class="suggest-questions"></div>
+              <div id="suggest-cards-list" class="suggest-cards"></div>
+            </div>
+
+            <!-- Before / After comparison box (shown ONLY after user accepts changes) -->
+            <div id="autofix-comparison" class="autofix-box" style="display: none;">
+              <div class="autofix-header">
+                <h4>Before &amp; After Changes</h4>
+              </div>
+              <div class="autofix-grid">
+                <div class="autofix-col">
+                  <span class="autofix-tag autofix-before">Before</span>
+                  <p id="autofix-before-summary"></p>
+                </div>
+                <div class="autofix-col">
+                  <span class="autofix-tag autofix-after">After</span>
+                  <p id="autofix-after-summary"></p>
+                </div>
+              </div>
+              <ul id="autofix-changes-list" class="autofix-changes"></ul>
+            </div>
+
+            <!-- Top Fixes (Max 3) -->
+            <div class="checklist-section" id="top-fixes-section" style="display: none;">
+              <h4>Top fixes</h4>
+              <div id="top-fixes-list" class="checklist-items"></div>
+            </div>
+
+            <!-- What we understood (always visible above See all checks) -->
+            <div class="understood-section" id="understood-section">
+              <h4>What we understood</h4>
+              <ul id="understood-list" class="understood-list"></ul>
+            </div>
+
+            <!-- See all checks -->
+            <details class="all-checks-details" id="all-checks-details">
+              <summary>See all checks</summary>
+              <div id="customer-checklist" class="checklist-items" style="margin-top: 12px;"></div>
+            </details>
+
+            <div class="results-actions">
+              <button type="button" id="btn-goto-brief" class="secondary-btn">
+                <span>Open Job Review Brief</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: Job Review Brief (Printable) -->
+    <section id="tab-brief" class="tab-pane" aria-labelledby="nav-brief">
+      <div class="engineer-toolbar no-print">
+        <div class="toolbar-info">
+          <h2>Job Review Brief</h2>
+          <p>One-page review for the factory engineer approving this job.</p>
+        </div>
+        <button type="button" onclick="window.print()" class="print-btn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
+          Print Brief
+        </button>
+      </div>
+
+      <div id="brief-sheet-empty" class="empty-state">
+        <p>No order has been checked yet. Check an order in the <strong>Check My Order</strong> tab to see the Job Review Brief.</p>
+      </div>
+
+      <article id="brief-sheet" class="engineer-document" style="display: none;">
+        <!-- Recommendation First Line -->
+        <div class="rec-banner" id="brief-rec-banner">
+          <div class="rec-top">
+            <span class="rec-badge" id="brief-rec-badge">Hold</span>
+            <span class="rec-reason" id="brief-rec-reason">-</span>
+          </div>
+          <p class="rec-next"><strong>Next step:</strong> <span id="brief-rec-next">-</span></p>
+        </div>
+
+        <div class="doc-header">
+          <div>
+            <div class="factory-tag" id="brief-factory-name">Sample Factory</div>
+            <h2 id="brief-doc-title">Job Review Brief</h2>
+            <div class="doc-meta">
+              <span>Order ID: <strong id="brief-order-id">ord_0000</strong></span>
+              <span>Status: <span class="badge" id="brief-status-badge">OK</span></span>
+              <span>How sure are we?: <span class="badge" id="brief-confidence-badge">Medium</span></span>
+            </div>
+            <p class="confidence-reason" id="brief-confidence-reason"></p>
+          </div>
+          <div class="stamp-box" id="brief-stamp">HOLD</div>
+        </div>
+
+        <div class="doc-grid">
+          <div class="doc-col">
+            <h3 class="section-title">Order Facts</h3>
+            <table class="fact-table">
+              <tbody>
+                <tr><th>Material</th><td id="brief-fact-mat">Unknown</td></tr>
+                <tr><th>Quantity</th><td id="brief-fact-qty">Unknown</td></tr>
+                <tr><th>Size</th><td id="brief-fact-dims">Unknown</td></tr>
+                <tr><th>Tolerance</th><td id="brief-fact-tol">Unknown</td></tr>
+                <tr><th>Surface finish</th><td id="brief-fact-finish">Unknown</td></tr>
+                <tr><th>Deadline</th><td id="brief-fact-deadline">Unknown</td></tr>
+                <tr><th>Use case</th><td id="brief-fact-usecase">Unknown</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="doc-col">
+            <h3 class="section-title">Part Shape Details</h3>
+            <table class="fact-table">
+              <tbody>
+                <tr><th>Wall thickness</th><td id="brief-shape-wall">Unknown</td></tr>
+                <tr><th>Inside corner curve</th><td id="brief-shape-radius">Unknown</td></tr>
+                <tr><th>Sharp inside corners</th><td id="brief-shape-sharp">Unknown</td></tr>
+                <tr><th>Hole width</th><td id="brief-shape-dia">Unknown</td></tr>
+                <tr><th>Hole depth</th><td id="brief-shape-depth">Unknown</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="doc-section">
+          <h3 class="section-title">Risks Ranked by Severity</h3>
+          <ul id="brief-risks-list" class="risk-list"></ul>
+        </div>
+
+        <div class="doc-section">
+          <h3 class="section-title">Setup Notes (from factory rules)</h3>
+          <ul id="brief-setup-list" class="setup-list"></ul>
+        </div>
+
+        <div class="doc-section">
+          <h3 class="section-title">Open Questions to Ask Customer</h3>
+          <ul id="brief-questions-list" class="question-list"></ul>
+        </div>
+
+        <div class="doc-section">
+          <h3 class="section-title">Similar Past Orders</h3>
+          <div id="brief-similar-list" class="placeholder-box"></div>
+        </div>
+
+        <div class="doc-section">
+          <h3 class="section-title">Where this came from</h3>
+          <div id="brief-citations-list" class="citations-grid"></div>
+        </div>
+      </article>
+    </section>
+
+    <!-- TAB 4: Ask a Question -->
+    <section id="tab-ask" class="tab-pane" aria-labelledby="nav-ask">
+      <div class="pane-grid">
+        <div class="input-card">
+          <h2>Ask a Question</h2>
+          <p class="section-desc">Ask about metals, machine limits, tolerances, surface finishes, or lead times. Every answer links to the factory rules it came from.</p>
+
+          <div class="quick-examples">
+            <span class="quick-label">Try asking:</span>
+            <button type="button" class="chip-btn" data-query="What is the tightest tolerance your mills can hold?">Tightest tolerance?</button>
+            <button type="button" class="chip-btn" data-query="Can we anodize brass parts?">Can you anodize brass?</button>
+            <button type="button" class="chip-btn" data-query="What is the minimum wall thickness for aluminium 6061?">Aluminium wall thickness?</button>
+            <button type="button" class="chip-btn" data-query="Do you machine magnesium?">Do you machine magnesium?</button>
+          </div>
+
+          <form id="ask-form">
+            <div class="form-group">
+              <label for="ask-input">Your Question</label>
+              <textarea id="ask-input" rows="3" placeholder="e.g. What is the smallest inside corner curve?" required></textarea>
+            </div>
+            <button type="submit" id="btn-ask" class="primary-btn">
+              <span class="btn-text">Ask Question</span>
+            </button>
+          </form>
+        </div>
+
+        <div id="ask-results-container" class="results-container" style="display: none;">
+          <div class="ask-card">
+            <div class="ask-header">
+              <h3>Answer</h3>
+              <span id="ask-confidence" class="badge">How sure are we?: High</span>
+            </div>
+            <div id="ask-answer-text" class="ask-answer"></div>
+
+            <div class="ask-citations-block">
+              <h4>Where this came from (Click to open)</h4>
+              <div id="ask-citations-chips" class="citation-chips"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal for Source Inspection -->
+  <div id="source-modal" class="modal-overlay" style="display: none;" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <span class="modal-kicker">Factory Document</span>
+          <h3 id="modal-title" class="modal-title">Where this came from</h3>
+        </div>
+        <button type="button" class="modal-close" id="btn-modal-close" aria-label="Close source window">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-meta">
+          <div><strong>Document:</strong> <span id="modal-doc">-</span></div>
+          <div><strong>Section:</strong> <span id="modal-sec">-</span></div>
+          <div><strong>Source ID:</strong> <code id="modal-cid">-</code></div>
+        </div>
+        <div class="modal-content-box">
+          <pre id="modal-snippet"></pre>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

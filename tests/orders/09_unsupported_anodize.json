@@ -1,0 +1,14 @@
+{
+  "id": "order-09",
+  "name": "Unsupported Finish-Material Compatibility (Brass Anodize)",
+  "description": "Please manufacture 20 precision bushing pins in Brass C36000, 25mm diameter x 60mm length, tolerance ±0.025mm. Finish requested: Blue Anodizing. Delivery required in 10 business days.",
+  "expected_overall_status": "warning",
+  "expected_checks": {
+    "missing_fields": "ok",
+    "material_validity": "ok",
+    "tolerance_capability": "warning",
+    "dfm_rules": "ok",
+    "finish_lead_time": "warning",
+    "deadline_feasibility": "ok"
+  }
+}

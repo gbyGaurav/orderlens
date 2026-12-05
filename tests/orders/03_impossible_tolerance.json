@@ -1,0 +1,14 @@
+{
+  "id": "order-03",
+  "name": "Impossible Tolerance Demanded",
+  "description": "Manufacturing order for 5 precision alignment blocks made from Stainless Steel 304. Dimensions 50mm x 50mm x 30mm. Drawing requires linear tolerance of ±0.001mm (1 micron) on all faces. Finish: Passivation. Delivery requested in 12 business days.",
+  "expected_overall_status": "blocker",
+  "expected_checks": {
+    "missing_fields": "ok",
+    "material_validity": "ok",
+    "tolerance_capability": "blocker",
+    "dfm_rules": "ok",
+    "finish_lead_time": "ok",
+    "deadline_feasibility": "ok"
+  }
+}

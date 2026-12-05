@@ -1,0 +1,14 @@
+{
+  "id": "order-04",
+  "name": "Excessively Thin Wall Feature",
+  "description": "Please quote 8 lightweight heat sink covers in Aluminium 6061-T6, dimensions 100mm x 60mm x 20mm. The vertical pocket walls are designed with 0.5mm wall thickness. Standard tolerance ±0.1mm, clear Type II anodizing, required in 12 business days.",
+  "expected_overall_status": "blocker",
+  "expected_checks": {
+    "missing_fields": "ok",
+    "material_validity": "ok",
+    "tolerance_capability": "ok",
+    "dfm_rules": "blocker",
+    "finish_lead_time": "ok",
+    "deadline_feasibility": "ok"
+  }
+}
